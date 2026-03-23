@@ -1,0 +1,110 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scolarité | Modifier Étudiant</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+
+    <style>
+      /* إضافات خاصة بصفحة الفورم لضمان التنسيق الاحترافي */
+      .form-container {
+        max-width: 600px;
+        margin: 60px auto;
+      }
+      .form-group label {
+        font-weight: 500;
+        color: var(--text-main);
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      .form-control {
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        height: 42px;
+        box-shadow: none;
+        transition: all 0.2s;
+      }
+      .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+      }
+      .btn-submit {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        width: 100%;
+        margin-top: 10px;
+        transition: opacity 0.2s;
+      }
+      .btn-submit:hover { opacity: 0.9; color: white; }
+      .btn-back {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+      }
+      .btn-back:hover { color: var(--primary-color); }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="form-container">
+        <div class="main-card" style="padding: 32px;">
+          
+          <div style="margin-bottom: 24px; text-align: center;">
+            <h3 style="margin: 0; font-weight: 600; color: var(--text-main);">Modifier Étudiant</h3>
+            <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">
+                Mettez à jour les informations de <strong>{{ etd_update_data.nom }}</strong>
+            </p>
+          </div>
+
+          <form action="/update/{{ etd_update_data.id }}/" method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+              <label><i class="fa fa-user-o"></i> Nom</label>
+              <input type="text" class="form-control" name="etd_nom" value="{{ etd_update_data.nom }}" required />
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa fa-user-o"></i> Prénom</label>
+              <input type="text" class="form-control" name="etd_prenom" value="{{ etd_update_data.prenom }}" required />
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa fa-map-marker"></i> Adresse</label>
+              <input type="text" class="form-control" name="etd_adresse" value="{{ etd_update_data.adresse }}" required />
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa fa-phone"></i> Téléphone</label>
+              <input type="text" class="form-control" name="etd_tel" value="{{ etd_update_data.tel }}" required />
+            </div>
+
+            <button type="submit" class="btn-submit shadow-sm">
+              <i class="fa fa-check-circle"></i> Enregistrer les modifications
+            </button>
+          </form>
+
+          <a href="/retrive/" class="btn-back">
+            <i class="fa fa-arrow-left"></i> Retour à la liste
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

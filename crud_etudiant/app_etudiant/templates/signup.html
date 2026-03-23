@@ -1,0 +1,186 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scolarité | Créer un compte</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+
+    <style>
+      :root {
+        --primary-green: #10b981;
+        --bg-light: #f9fafb;
+        --text-main: #1f2937;
+      }
+
+      body {
+        background-color: var(--bg-light);
+        font-family: "Inter", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .auth-card {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        width: 100%;
+        max-width: 450px;
+        border: 1px solid #f3f4f6;
+      }
+
+      .auth-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .icon-circle {
+        background: #ecfdf5;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+      }
+
+      .icon-circle i {
+        font-size: 28px;
+        color: var(--primary-green);
+      }
+
+      /* تنسيق حقول Django (Username, Password, Confirm) */
+      .form-group p {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-main);
+        font-size: 14px;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 10px 15px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.2s;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--primary-green);
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+      }
+
+      .helptext {
+        display: block;
+        font-size: 11px;
+        color: #6b7280;
+        margin-top: 5px;
+        line-height: 1.4;
+      }
+
+      .errorlist {
+        color: #ef4444;
+        font-size: 12px;
+        list-style: none;
+        padding: 0;
+        margin: 5px 0;
+      }
+
+      .btn-auth {
+        background-color: var(--primary-green);
+        color: white;
+        border: none;
+        padding: 14px;
+        width: 100%;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-top: 20px;
+        font-size: 16px;
+        transition: opacity 0.2s;
+      }
+
+      .btn-auth:hover {
+        opacity: 0.9;
+        color: white;
+        cursor: pointer;
+      }
+
+      .auth-footer {
+        text-align: center;
+        margin-top: 25px;
+        color: #6b7280;
+        font-size: 14px;
+        border-top: 1px solid #f3f4f6;
+        padding-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-card">
+      <div class="auth-header">
+        <h3 style="margin: 0; font-weight: 600; color: var(--text-main)">
+          Créer un compte
+        </h3>
+        <p style="color: #6b7280; margin-top: 8px; font-size: 14px">
+          Inscrivez-vous pour gérer les étudiants
+        </p>
+      </div>
+
+    <form method="POST">
+    {% csrf_token %}
+
+    {% if form.errors %}
+        <div class="alert alert-danger" style="font-size: 12px; padding: 10px;">
+            <strong>Erreur:</strong><br>
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <div class="form-group">{{ form.as_p }}</div>
+
+    <button type="submit" class="btn-auth shadow-sm">
+        S'inscrire maintenant
+    </button>
+</form>
+
+      <div class="auth-footer">
+        Vous avez déjà un compte ?
+        <a
+          href="{% url 'login' %}"
+          style="
+            color: var(--primary-green);
+            font-weight: 600;
+            text-decoration: none;
+          "
+        >
+          Se connecter
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

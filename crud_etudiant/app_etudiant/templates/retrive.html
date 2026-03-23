@@ -1,0 +1,120 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scolarité | Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    
+    <style>
+      .btn-logout {
+        background-color: #ef4444;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 13px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .btn-logout:hover {
+        background-color: #dc2626;
+        color: white;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      }
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="main-card">
+        
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <div>
+            <h3 style="margin: 0; font-weight: 600; font-size: 20px;">Gestion Étudiants</h3>
+            <p style="margin: 4px 0 0; color: var(--text-muted); font-size: 13px;">
+            <p style="margin: 4px 0 0; color: var(--text-muted); font-size: 13px;">
+              Connecté en tant que : <strong>{{ user.username }}</strong>
+            </p>            </p>
+          </div>
+          
+          <div class="user-info">
+            <div class="search-wrapper">
+              <i class="fa fa-search"></i>
+              <input type="text" id="searchInput" class="form-control" placeholder="Chercher par nom..." onkeyup="searchTable()">
+            </div>
+            
+            <a href="{% url 'creat' %}" class="btn-add">
+              <i class="fa fa-plus"></i> Nouveau
+            </a>
+
+            <a href="{% url 'logout' %}" class="btn-logout shadow-sm">
+              <i class="fa fa-sign-out"></i> Déconnexion
+            </a>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table" id="studentTable">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Adresse</th>
+                <th>Téléphone</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for etd in etd_data %}
+              <tr>
+                <td style="font-weight: 500;">{{ etd.nom }}</td>
+                <td>{{ etd.prenom }}</td>
+                <td style="color: var(--text-muted);">{{ etd.adresse }}</td>
+                <td>{{ etd.tel }}</td>
+                <td class="text-right">
+                  <a href="/update/{{ etd.id }}/" class="action-link link-edit" title="Modifier">
+                    <i class="fa fa-pencil"></i>
+                  </a>
+                  <a href="/delete/{{ etd.id }}/" class="action-link link-delete" title="Supprimer" onclick="return confirm('Supprimer cet étudiant ?');">
+                    <i class="fa fa-trash-o"></i>
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="5" class="text-center" style="padding: 30px; color: var(--text-muted);">
+                  Aucun étudiant enregistré.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          
+          <div id="noResultsRow">
+              <i class="fa fa-search" style="font-size: 28px; margin-bottom: 12px; opacity: 0.5;"></i>
+              <p>Désolé, aucun étudiant ne correspond à votre recherche.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'myscript.js' %}"></script>
+  </body>
+</html>

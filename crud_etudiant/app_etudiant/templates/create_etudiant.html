@@ -1,0 +1,114 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scolarité | Ajouter Étudiant</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+
+    <style>
+      /* تنسيقات إضافية خاصة بنموذج الإدخال */
+      .form-container {
+        max-width: 550px;
+        margin: 60px auto;
+      }
+      .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .form-group label {
+        font-weight: 500;
+        color: var(--text-main);
+        margin-bottom: 8px;
+        display: block;
+      }
+      .form-control {
+        border-radius: 8px;
+        height: 42px;
+        border: 1px solid #d1d5db;
+        transition: all 0.2s;
+      }
+      .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+      }
+      .btn-submit {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        width: 100%;
+        margin-top: 15px;
+        font-size: 15px;
+      }
+      .btn-submit:hover { opacity: 0.9; color: white; }
+      .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: var(--text-muted);
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .back-link:hover { color: var(--primary-color); }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="form-container">
+        <div class="main-card" style="padding: 40px;">
+          
+          <div class="form-header">
+            <div style="background: #eef2ff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px;">
+                <i class="fa fa-user-plus" style="font-size: 24px; color: var(--primary-color);"></i>
+            </div>
+            <h3 style="margin: 0; font-weight: 600;">Nouvel Étudiant</h3>
+            <p style="color: var(--text-muted); font-size: 13px; margin-top: 5px;">Remplissez les informations pour inscrire un étudiant.</p>
+          </div>
+
+          <form action="{% url 'creat' %}" method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+              <label>Nom</label>
+              <input type="text" class="form-control" name="etd_nom" placeholder="Entrer Nom" required />
+            </div>
+
+            <div class="form-group">
+              <label>Prénom</label>
+              <input type="text" class="form-control" name="etd_prenom" placeholder="Entrer Prenom" required />
+            </div>
+
+            <div class="form-group">
+              <label>Adresse</label>
+              <input type="text" class="form-control" name="etd_adresse" placeholder="Ex: Entrer Adresse" required />
+            </div>
+
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input type="text" class="form-control" name="etd_tel" placeholder="Entrer le Tel" required />
+            </div>
+
+            <button type="submit" class="btn-submit shadow-sm">
+               Confirmer l'inscription
+            </button>
+          </form>
+
+          <a href="/retrive/" class="back-link">
+            <i class="fa fa-chevron-left" style="font-size: 10px;"></i> Retour à la liste
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
